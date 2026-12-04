@@ -1,9 +1,36 @@
-# WARNING! DO NOT PUT CUSTOM TRANSLATIONS HERE!
+# Translations
 
-Nota Fiscal NFE.io for WooCommerce will delete all custom translations placed in this directory.
+This folder does not ship with the plugin (see `.distignore`). The plugin is hosted on the WordPress.org
+directory, so stores receive translations as language packs from
+[translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/nfe-io-nota-fiscal-for-woocommerce/).
+WordPress downloads them automatically; the plugin loads nothing from here.
 
-## Translating Nota Fiscal NFE.io for WooCommerce
-Put your custom translations in your WordPress language directory, located at: WP_LANG_DIR . "/woo-nfe/{$textdomain}-{$locale}.mo";
+| File | Purpose |
+|---|---|
+| `nfe-io-nota-fiscal-for-woocommerce.pot` | Source strings, generated from the code. |
+| `nfe-io-nota-fiscal-for-woocommerce-pt_BR.po` | Brazilian Portuguese translation, imported into the project's Stable sub-project. |
+| `nfe-io-nota-fiscal-for-woocommerce-pt_BR.mo` | Compiled `.po`, for testing a store in Portuguese before the language pack exists. |
 
-## Contributing your translating to Nota Fiscal NFE.io for WooCommerce
-If you want to help translate Nota Fiscal NFE.io for WooCommerce, please visit our [translation page](https://translate.wordpress.org/projects/wp-plugins/nota-fiscal-nfe-io-for-woocommerce).
+## Updating
+
+Regenerate the template from the code (inside wp-env, so no PHP is needed on the host):
+
+```bash
+npx wp-env run cli --env-cwd=wp-content/plugins/nfe-io-nota-fiscal-for-woocommerce \
+  wp i18n make-pot . languages/nfe-io-nota-fiscal-for-woocommerce.pot \
+  --exclude=vendor,node_modules,openspec,docs,nfeio-docs,bin,languages,client-php,dist,tests \
+  --headers='{"Report-Msgid-Bugs-To":"https://wordpress.org/support/plugin/nfe-io-nota-fiscal-for-woocommerce"}'
+```
+
+Then merge it into the translation, translate what is new, and compile:
+
+```bash
+msgmerge --update --no-fuzzy-matching --backup=off languages/nfe-io-nota-fiscal-for-woocommerce-pt_BR.po languages/nfe-io-nota-fiscal-for-woocommerce.pot
+msgattrib --no-obsolete -o languages/nfe-io-nota-fiscal-for-woocommerce-pt_BR.po languages/nfe-io-nota-fiscal-for-woocommerce-pt_BR.po
+msgfmt -c --statistics -o languages/nfe-io-nota-fiscal-for-woocommerce-pt_BR.mo languages/nfe-io-nota-fiscal-for-woocommerce-pt_BR.po
+```
+
+`npx grunt checktextdomain` checks that every string uses the `nfe-io-nota-fiscal-for-woocommerce` text domain.
+
+The `.po` here is a starting point for translate.wordpress.org, not the reference: once the language pack is
+published, translations are reviewed and changed there.

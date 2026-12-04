@@ -2,208 +2,51 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nota Fiscal NFE.io for WooCommerce 1.5.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nota-fiscal-nfe-io-for-woocommerce\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-03T00:09:56+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: nota-fiscal-nfe-io-for-woocommerce\n"
+"POT-Creation-Date: 2026-12-04T18:11:19+00:00\n"
+"Project-Id-Version: NFE.io Nota Fiscal for WooCommerce 1.5.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nfe-io-nota-fiscal-for-woocommerce\n"
+"X-Domain: nfe-io-nota-fiscal-for-woocommerce\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: nota-fiscal-nfe-io-for-woocommerce.php
+#: nfe-io-nota-fiscal-for-woocommerce.php:12
+#: nfe-io-nota-fiscal-for-woocommerce.php:65
+#: includes/admin/class-nfeio-nf-webhook-provisioner.php:451
+#: includes/admin/class-nfeio-nf-webhook-provisioner.php:475
 #: includes/admin/views/html-notice-legacy-plugin.php:34
-msgid "Nota Fiscal NFE.io for WooCommerce"
+#: includes/admin/views/html-notice-missing-autoload.php:20
+#: includes/admin/views/html-notice-missing-extensions.php:23
+msgid "NFE.io Nota Fiscal for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: nota-fiscal-nfe-io-for-woocommerce.php
+#: nfe-io-nota-fiscal-for-woocommerce.php:13
 msgid "https://github.com/nfe/woo-nfe"
 msgstr ""
 
 #. Description of the plugin
-#: nota-fiscal-nfe-io-for-woocommerce.php
+#: nfe-io-nota-fiscal-for-woocommerce.php:14
 msgid "Issue Brazilian service invoices (NFS-e) from WooCommerce orders through the NFE.io API."
 msgstr ""
 
 #. Author of the plugin
-#: nota-fiscal-nfe-io-for-woocommerce.php
+#: nfe-io-nota-fiscal-for-woocommerce.php:16
 msgid "NFE.io"
 msgstr ""
 
 #. Author URI of the plugin
-#: nota-fiscal-nfe-io-for-woocommerce.php
+#: nfe-io-nota-fiscal-for-woocommerce.php:17
 msgid "https://nfe.io"
 msgstr ""
 
-#. translators: 1: Order ID, 2: current NFe status.
-#: includes/admin/class-nfe-woo.php:214
-#, php-format
-msgid "Skipping a second issuing attempt for order #%1$d: an invoice is already %2$s."
-msgstr ""
-
-#. translators: 1: externalId, 2: error message.
-#: includes/admin/class-nfe-woo.php:360
-#, php-format
-msgid "Could not check whether externalId %1$s produced an invoice: %2$s"
-msgstr ""
-
-#: includes/admin/class-nfe-woo.php:398
-msgid "NFe could not be issued: the NFE.io API key was rejected. Check the API key in the plugin settings."
-msgstr ""
-
-#. translators: %s: error message returned by the API.
-#: includes/admin/class-nfe-woo.php:411
-#, php-format
-msgid "The NFe issuing call failed (%s) and it could not be confirmed whether an invoice was created. This order was left marked as in progress on purpose, to avoid issuing a duplicate. Check the invoice in the NFE.io panel, then re-issue only if none exists."
-msgstr ""
-
-#. translators: %s: error message returned by the API.
-#: includes/admin/class-nfe-woo.php:426
-#, php-format
-msgid "The NFe issuing call failed (%s), but the invoice had already been created and was recovered. No second invoice was issued."
-msgstr ""
-
-#. translators: %s: error message returned by the API.
-#: includes/admin/class-nfe-woo.php:435
-#, php-format
-msgid "An error occurred while issuing a NFe: %s"
-msgstr ""
-
-#. translators: Log message.
-#: includes/admin/class-nfe-woo.php:475
-#, php-format
-msgid "NFe issuing process started! Order: #%d"
-msgstr ""
-
-#. translators: Log message.
-#: includes/admin/class-nfe-woo.php:487
-#, php-format
-msgid "Not possible to issue NFe without an order value! Order: #%d"
-msgstr ""
-
-#: includes/admin/class-nfe-woo.php:498
-msgid "There was a problem fetching IBGE code! Check your CEP information."
-msgstr ""
-
-#. translators: %s: error message.
-#: includes/admin/class-nfe-woo.php:534
-#, php-format
-msgid "NFe could not be issued because the NFE.io connection is not configured: %s"
-msgstr ""
-
-#. translators: Log message.
-#: includes/admin/class-nfe-woo.php:575
-#, php-format
-msgid "NFe sent successfully to issue! Order: #%d"
-msgstr ""
-
-#. translators: Log message.
-#: includes/admin/class-nfe-woo.php:581
-#, php-format
-msgid "NFe issued! Order: #%d"
-msgstr ""
-
-#. translators: Log message.
-#: includes/admin/class-nfe-woo.php:629
-#, php-format
-msgid "There is no NFe invoice to download for order #%d."
-msgstr ""
-
-#. translators: 1: Order ID, 2: error message returned by the API.
-#: includes/admin/class-nfe-woo.php:638
-#, php-format
-msgid "There was a problem when trying to download NFe PDF for order #%1$d! Error: %2$s"
-msgstr ""
-
-#. translators: Log message.
-#: includes/admin/class-nfe-woo.php:647
-#, php-format
-msgid "NFe PDF download successful. Order: #%d"
-msgstr ""
-
-#: includes/admin/class-nfe-woo.php:676
-msgid "Shipping"
-msgstr ""
-
-#: includes/admin/class-nfe-woo.php:678
-msgid "Shipping Value"
-msgstr ""
-
-#. translators: 1: postal code, 2: error message returned by the API.
-#: includes/admin/class-nfe-woo.php:928
-#, php-format
-msgid "Could not resolve the IBGE city code for postal code %1$s: %2$s"
-msgstr ""
-
-#. translators: %s: error message returned by the API.
-#: includes/admin/class-nfe-woo.php:987
-#, php-format
-msgid "Could not fetch the company data from NFE.io: %s"
-msgstr ""
-
-#. translators: %d: WooCommerce order number.
-#: includes/admin/class-nfe-woo.php:1207
-#, php-format
-msgid "RTC validation failed for order #%d: operationIndicator and classCode are required when RTC payload is used."
-msgstr ""
-
-#. translators: %d: WooCommerce order number.
-#: includes/admin/class-nfe-woo.php:1212
-#, php-format
-msgid "RTC validation failed for order #%d: destinationIndicator has an invalid value."
-msgstr ""
-
-#. translators: %d: WooCommerce order number.
-#: includes/admin/class-nfe-woo.php:1217
-#, php-format
-msgid "RTC validation warning for order #%d: nbsCode is missing."
-msgstr ""
-
-#. translators: %d: WooCommerce order number.
-#: includes/admin/class-nfe-woo.php:1226
-#, php-format
-msgid "RTC validation failed for order #%d: nbsCode is required in Strict profile."
-msgstr ""
-
-#. translators: %d: WooCommerce order number.
-#: includes/admin/class-nfe-woo.php:1234
-#, php-format
-msgid "RTC validation failed for order #%d: nbsCode is required in this critical RTC scenario for Balanced profile."
-msgstr ""
-
-#. translators: %d: WooCommerce order number.
-#: includes/admin/class-nfe-woo.php:1255
-#, php-format
-msgid "RTC validation failed for order #%d: recipient is required when destinationIndicator is DifferentFromBuyer."
-msgstr ""
-
-#. translators: %d: WooCommerce order number.
-#: includes/admin/class-nfe-woo.php:1260
-#, php-format
-msgid "RTC validation failed for order #%d: recipient.name is required when destinationIndicator is DifferentFromBuyer."
-msgstr ""
-
-#. translators: %d: WooCommerce order number.
-#: includes/admin/class-nfe-woo.php:1265
-#, php-format
-msgid "RTC validation warning for order #%d: recipient was provided even though destinationIndicator is SameAsBuyer."
-msgstr ""
-
-#: includes/admin/class-nfe-woo.php:1452
-msgid "Customers"
-msgstr ""
-
-#: includes/admin/class-nfe-woo.php:1456
-msgid "Company"
-msgstr ""
-
 #. translators: %s: order count.
-#: includes/admin/class-wc-nfe-admin.php:143
+#: includes/admin/class-nfeio-nf-admin.php:143
 #, php-format
 msgid "<strong>%s receipt</strong> issued"
 msgid_plural "<strong>%s receipts</strong> issued"
@@ -211,7 +54,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: order count.
-#: includes/admin/class-wc-nfe-admin.php:152
+#: includes/admin/class-nfeio-nf-admin.php:152
 #, php-format
 msgid "<strong>%s receipt</strong> processing"
 msgid_plural "<strong>%s receipts</strong> processing"
@@ -219,7 +62,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: order count.
-#: includes/admin/class-wc-nfe-admin.php:161
+#: includes/admin/class-nfeio-nf-admin.php:161
 #, php-format
 msgid "<strong>%s receipt</strong> with error"
 msgid_plural "<strong>%s receipts</strong> with error"
@@ -227,808 +70,981 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: order count.
-#: includes/admin/class-wc-nfe-admin.php:170
+#: includes/admin/class-nfeio-nf-admin.php:170
 #, php-format
 msgid "<strong>%s receipt</strong> cancelled"
 msgid_plural "<strong>%s receipts</strong> cancelled"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-wc-nfe-admin.php:186
-#: includes/admin/class-wc-nfe-integration.php:307
-#: includes/admin/class-wc-nfe-integration.php:320
+#: includes/admin/class-nfeio-nf-admin.php:186
+#: includes/admin/class-nfeio-nf-integration.php:313
+#: includes/admin/class-nfeio-nf-integration.php:326
 msgid "WooCommerce NFe"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:205
-#: includes/admin/class-wc-nfe-admin.php:470
-#: includes/admin/class-wc-nfe-integration.php:215
+#: includes/admin/class-nfeio-nf-admin.php:205
+#: includes/admin/class-nfeio-nf-admin.php:470
+#: includes/admin/class-nfeio-nf-integration.php:221
 msgid "City Service Code (CityServiceCode)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:208
-#: includes/admin/class-wc-nfe-admin.php:472
-#: includes/admin/class-wc-nfe-integration.php:219
+#: includes/admin/class-nfeio-nf-admin.php:208
+#: includes/admin/class-nfeio-nf-admin.php:472
+#: includes/admin/class-nfeio-nf-integration.php:225
 msgid "City Service Code, this is the code that will identify to the cityhall which type of service you are delivering."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:216
-#: includes/admin/class-wc-nfe-admin.php:480
-#: includes/admin/class-wc-nfe-integration.php:222
+#: includes/admin/class-nfeio-nf-admin.php:216
+#: includes/admin/class-nfeio-nf-admin.php:480
+#: includes/admin/class-nfeio-nf-integration.php:228
 msgid "Federal Service Code LC 116 (FederalServiceCode)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:219
-#: includes/admin/class-wc-nfe-admin.php:482
-#: includes/admin/class-wc-nfe-integration.php:226
+#: includes/admin/class-nfeio-nf-admin.php:219
+#: includes/admin/class-nfeio-nf-admin.php:482
+#: includes/admin/class-nfeio-nf-integration.php:232
 msgid "Service Code based on the Federal Law (LC 116), this is a federal code that will identify to the cityhall which type of service you are delivering."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:227
-#: includes/admin/class-wc-nfe-admin.php:490
-#: includes/admin/class-wc-nfe-integration.php:241
+#: includes/admin/class-nfeio-nf-admin.php:227
+#: includes/admin/class-nfeio-nf-admin.php:490
+#: includes/admin/class-nfeio-nf-integration.php:247
 msgid "NBS code (nbsCode)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:230
-#: includes/admin/class-wc-nfe-admin.php:492
+#: includes/admin/class-nfeio-nf-admin.php:230
+#: includes/admin/class-nfeio-nf-admin.php:492
 msgid "RTC NBS code used in service invoice emission."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:238
-#: includes/admin/class-wc-nfe-admin.php:500
-#: includes/admin/class-wc-nfe-integration.php:248
+#: includes/admin/class-nfeio-nf-admin.php:238
+#: includes/admin/class-nfeio-nf-admin.php:500
+#: includes/admin/class-nfeio-nf-integration.php:254
 msgid "Operation indicator (ibsCbs.operationIndicator)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:241
-#: includes/admin/class-wc-nfe-admin.php:502
+#: includes/admin/class-nfeio-nf-admin.php:241
+#: includes/admin/class-nfeio-nf-admin.php:502
 msgid "RTC operation indicator used in ibsCbs payload."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:249
-#: includes/admin/class-wc-nfe-admin.php:510
-#: includes/admin/class-wc-nfe-integration.php:255
+#: includes/admin/class-nfeio-nf-admin.php:249
+#: includes/admin/class-nfeio-nf-admin.php:510
+#: includes/admin/class-nfeio-nf-integration.php:261
 msgid "Class code (ibsCbs.classCode)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:252
-#: includes/admin/class-wc-nfe-admin.php:512
+#: includes/admin/class-nfeio-nf-admin.php:252
+#: includes/admin/class-nfeio-nf-admin.php:512
 msgid "RTC class code used in ibsCbs payload."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:260
-#: includes/admin/class-wc-nfe-admin.php:520
+#: includes/admin/class-nfeio-nf-admin.php:260
+#: includes/admin/class-nfeio-nf-admin.php:520
 msgid "Event name (activityEvent.name)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:263
-#: includes/admin/class-wc-nfe-admin.php:522
+#: includes/admin/class-nfeio-nf-admin.php:263
+#: includes/admin/class-nfeio-nf-admin.php:522
 msgid "Name of the activity event. When filled, the activityEvent block will be included in the invoice payload."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:271
-#: includes/admin/class-wc-nfe-admin.php:530
+#: includes/admin/class-nfeio-nf-admin.php:271
+#: includes/admin/class-nfeio-nf-admin.php:530
 msgid "Event start (activityEvent.beginOn)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:274
-#: includes/admin/class-wc-nfe-admin.php:532
+#: includes/admin/class-nfeio-nf-admin.php:274
+#: includes/admin/class-nfeio-nf-admin.php:532
 msgid "Start date/time of the activity event (ISO 8601, e.g. 2025-07-01T09:00:00)."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:282
-#: includes/admin/class-wc-nfe-admin.php:540
+#: includes/admin/class-nfeio-nf-admin.php:282
+#: includes/admin/class-nfeio-nf-admin.php:540
 msgid "Event end (activityEvent.endOn)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:285
-#: includes/admin/class-wc-nfe-admin.php:542
+#: includes/admin/class-nfeio-nf-admin.php:285
+#: includes/admin/class-nfeio-nf-admin.php:542
 msgid "End date/time of the activity event (ISO 8601, e.g. 2025-07-01T18:00:00)."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:293
-#: includes/admin/class-wc-nfe-admin.php:550
+#: includes/admin/class-nfeio-nf-admin.php:293
+#: includes/admin/class-nfeio-nf-admin.php:550
 msgid "Event code (activityEvent.code)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:296
-#: includes/admin/class-wc-nfe-admin.php:552
+#: includes/admin/class-nfeio-nf-admin.php:296
+#: includes/admin/class-nfeio-nf-admin.php:552
 msgid "Optional free-text code identifying the activity event."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:304
-#: includes/admin/class-wc-nfe-admin.php:560
+#: includes/admin/class-nfeio-nf-admin.php:304
+#: includes/admin/class-nfeio-nf-admin.php:560
 msgid "Event country (activityEvent.address.country)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:307
-#: includes/admin/class-wc-nfe-admin.php:562
+#: includes/admin/class-nfeio-nf-admin.php:307
+#: includes/admin/class-nfeio-nf-admin.php:562
 msgid "Country where the event takes place (e.g. BRA)."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:315
-#: includes/admin/class-wc-nfe-admin.php:570
+#: includes/admin/class-nfeio-nf-admin.php:315
+#: includes/admin/class-nfeio-nf-admin.php:570
 msgid "Event postal code (activityEvent.address.postalCode)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:318
-#: includes/admin/class-wc-nfe-admin.php:572
+#: includes/admin/class-nfeio-nf-admin.php:318
+#: includes/admin/class-nfeio-nf-admin.php:572
 msgid "Postal/ZIP code of the event address."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:326
-#: includes/admin/class-wc-nfe-admin.php:580
+#: includes/admin/class-nfeio-nf-admin.php:326
+#: includes/admin/class-nfeio-nf-admin.php:580
 msgid "Event street (activityEvent.address.street)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:329
-#: includes/admin/class-wc-nfe-admin.php:582
+#: includes/admin/class-nfeio-nf-admin.php:329
+#: includes/admin/class-nfeio-nf-admin.php:582
 msgid "Street name of the event address."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:337
-#: includes/admin/class-wc-nfe-admin.php:590
+#: includes/admin/class-nfeio-nf-admin.php:337
+#: includes/admin/class-nfeio-nf-admin.php:590
 msgid "Event number (activityEvent.address.number)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:340
-#: includes/admin/class-wc-nfe-admin.php:592
+#: includes/admin/class-nfeio-nf-admin.php:340
+#: includes/admin/class-nfeio-nf-admin.php:592
 msgid "Street number of the event address."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:348
-#: includes/admin/class-wc-nfe-admin.php:600
+#: includes/admin/class-nfeio-nf-admin.php:348
+#: includes/admin/class-nfeio-nf-admin.php:600
 msgid "Event district (activityEvent.address.district)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:351
-#: includes/admin/class-wc-nfe-admin.php:602
+#: includes/admin/class-nfeio-nf-admin.php:351
+#: includes/admin/class-nfeio-nf-admin.php:602
 msgid "District/neighbourhood of the event address."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:359
-#: includes/admin/class-wc-nfe-admin.php:610
+#: includes/admin/class-nfeio-nf-admin.php:359
+#: includes/admin/class-nfeio-nf-admin.php:610
 msgid "Event state (activityEvent.address.state)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:362
-#: includes/admin/class-wc-nfe-admin.php:612
+#: includes/admin/class-nfeio-nf-admin.php:362
+#: includes/admin/class-nfeio-nf-admin.php:612
 msgid "State code of the event address (e.g. SP)."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:370
-#: includes/admin/class-wc-nfe-admin.php:620
+#: includes/admin/class-nfeio-nf-admin.php:370
+#: includes/admin/class-nfeio-nf-admin.php:620
 msgid "Event city code (activityEvent.address.city.code)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:373
-#: includes/admin/class-wc-nfe-admin.php:622
+#: includes/admin/class-nfeio-nf-admin.php:373
+#: includes/admin/class-nfeio-nf-admin.php:622
 msgid "IBGE city code of the event address."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:381
-#: includes/admin/class-wc-nfe-admin.php:630
-#: includes/admin/class-wc-nfe-integration.php:229
-#: includes/admin/class-wc-nfe-integration.php:231
+#: includes/admin/class-nfeio-nf-admin.php:381
+#: includes/admin/class-nfeio-nf-admin.php:630
+#: includes/admin/class-nfeio-nf-integration.php:235
+#: includes/admin/class-nfeio-nf-integration.php:237
 msgid "Service Description"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:384
-#: includes/admin/class-wc-nfe-admin.php:632
-#: includes/admin/class-wc-nfe-integration.php:233
+#: includes/admin/class-nfeio-nf-admin.php:384
+#: includes/admin/class-nfeio-nf-admin.php:632
+#: includes/admin/class-nfeio-nf-integration.php:239
 msgid "Put the description that will appear in the receipt. This description must explain in detail what service was delivered. Ask your accountant, if in doubt."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:738
+#: includes/admin/class-nfeio-nf-admin.php:738
 msgid "Download NFe receipt"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:742
+#: includes/admin/class-nfeio-nf-admin.php:742
 msgid "Issue NFe receipt"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:755
+#: includes/admin/class-nfeio-nf-admin.php:755
 msgid "NFe receipt downloaded."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:782
+#: includes/admin/class-nfeio-nf-admin.php:782
 msgid "Sales Receipt updated via NFE.io API"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:782
-#: includes/frontend/class-wc-nfe-frontend.php:68
+#: includes/admin/class-nfeio-nf-admin.php:782
+#: includes/frontend/class-nfeio-nf-frontend.php:72
 msgid "Sales Receipt"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:818
-#: includes/frontend/class-wc-nfe-frontend.php:106
-#: includes/nfe-functions.php:830
+#: includes/admin/class-nfeio-nf-admin.php:818
+#: includes/frontend/class-nfeio-nf-frontend.php:110
+#: includes/nfe-functions.php:984
 msgid "NFe Cancelled"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:823
-#: includes/frontend/class-wc-nfe-frontend.php:122
-#: includes/nfe-functions.php:829
+#: includes/admin/class-nfeio-nf-admin.php:823
+#: includes/frontend/class-nfeio-nf-frontend.php:126
+#: includes/nfe-functions.php:983
 msgid "NFe Issued"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:828
-#: includes/frontend/class-wc-nfe-frontend.php:128
-#: includes/nfe-functions.php:831
+#: includes/admin/class-nfeio-nf-admin.php:828
+#: includes/frontend/class-nfeio-nf-frontend.php:132
+#: includes/nfe-functions.php:985
 msgid "NFe Cancelling Failed"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:833
-#: includes/frontend/class-wc-nfe-frontend.php:134
-#: includes/nfe-functions.php:832
+#: includes/admin/class-nfeio-nf-admin.php:833
+#: includes/frontend/class-nfeio-nf-frontend.php:138
+#: includes/nfe-functions.php:986
 msgid "NFe Issuing Failed"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:838
-#: includes/frontend/class-wc-nfe-frontend.php:146
-#: includes/nfe-functions.php:825
+#: includes/admin/class-nfeio-nf-admin.php:838
+#: includes/frontend/class-nfeio-nf-frontend.php:150
+#: includes/nfe-functions.php:979
 msgid "Processing NFe"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:844
-#: includes/frontend/class-wc-nfe-frontend.php:140
-#: includes/nfe-functions.php:834
+#: includes/admin/class-nfeio-nf-admin.php:844
+#: includes/frontend/class-nfeio-nf-frontend.php:144
+#: includes/nfe-functions.php:988
 msgid "NFe Processing"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:849
+#: includes/admin/class-nfeio-nf-admin.php:849
 msgid "Zero Order"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:854
-#: includes/frontend/class-wc-nfe-frontend.php:152
+#: includes/admin/class-nfeio-nf-admin.php:854
+#: includes/frontend/class-nfeio-nf-frontend.php:156
 msgid "Pending Address"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:860
-#: includes/admin/class-wc-nfe-admin.php:871
-#: includes/frontend/class-wc-nfe-frontend.php:165
-#: includes/frontend/class-wc-nfe-frontend.php:178
+#: includes/admin/class-nfeio-nf-admin.php:860
+#: includes/admin/class-nfeio-nf-admin.php:871
+#: includes/frontend/class-nfeio-nf-frontend.php:169
+#: includes/frontend/class-nfeio-nf-frontend.php:182
 msgid "Issue NFe"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:865
-#: includes/frontend/class-wc-nfe-frontend.php:171
+#: includes/admin/class-nfeio-nf-admin.php:865
+#: includes/frontend/class-nfeio-nf-frontend.php:175
 msgid "Issue Expired"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:897
+#: includes/admin/class-nfeio-nf-admin.php:897
 msgid "Receipts Details (NFE.io)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:902
+#: includes/admin/class-nfeio-nf-admin.php:902
 msgid "Status: "
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:908
+#: includes/admin/class-nfeio-nf-admin.php:908
 msgid "Number: "
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:914
+#: includes/admin/class-nfeio-nf-admin.php:914
 msgid "CheckCode: "
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:920
+#: includes/admin/class-nfeio-nf-admin.php:920
 msgid "Issued On: "
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:926
+#: includes/admin/class-nfeio-nf-admin.php:926
 msgid "Price: "
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:933
+#: includes/admin/class-nfeio-nf-admin.php:933
 msgid "Fatura: "
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:937
+#: includes/admin/class-nfeio-nf-admin.php:937
 msgid "Link"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:947
+#: includes/admin/class-nfeio-nf-admin.php:947
 msgid "Plugin Custom Fields: "
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:1000
+#: includes/admin/class-nfeio-nf-admin.php:1000
 msgid "NFe Details"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:1003
+#: includes/admin/class-nfeio-nf-admin.php:1003
 msgid "Status"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:1008
+#: includes/admin/class-nfeio-nf-admin.php:1008
 msgid "Number"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:1013
+#: includes/admin/class-nfeio-nf-admin.php:1013
 msgid "CheckCode"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-admin.php:1018
+#: includes/admin/class-nfeio-nf-admin.php:1018
 msgid "Issued On"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-ajax.php:103
-#: includes/admin/class-wc-nfe-webhook-provisioner.php:327
+#: includes/admin/class-nfeio-nf-ajax.php:103
+#: includes/admin/class-nfeio-nf-webhook-provisioner.php:376
 msgid "You are not allowed to perform this action."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-ajax.php:104
-#: includes/admin/class-wc-nfe-webhook-provisioner.php:328
+#: includes/admin/class-nfeio-nf-ajax.php:104
+#: includes/admin/class-nfeio-nf-webhook-provisioner.php:377
 msgid "Forbidden"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-ajax.php:125
+#: includes/admin/class-nfeio-nf-ajax.php:125
 msgid "The order is missing important NFe information, update it before trying to issue it."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-ajax.php:131
+#: includes/admin/class-nfeio-nf-ajax.php:131
 msgid "The NFe request was sent. You will be notified when the receipt is issued."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-ajax.php:136
+#: includes/admin/class-nfeio-nf-ajax.php:136
 msgid "The NFe could not be requested for this order. Please check the order details or try again later."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-ajax.php:205
+#: includes/admin/class-nfeio-nf-ajax.php:205
 msgid "The NFe receipt could not be downloaded right now. Please try again in a few minutes."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-ajax.php:206
+#: includes/admin/class-nfeio-nf-ajax.php:206
 msgid "Download failed"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:26
+#. translators: 1: Order ID, 2: current NFe status.
+#: includes/admin/class-nfeio-nf-api.php:228
+#, php-format
+msgid "Skipping a second issuing attempt for order #%1$d: an invoice is already %2$s."
+msgstr ""
+
+#. translators: 1: externalId, 2: error message.
+#: includes/admin/class-nfeio-nf-api.php:374
+#, php-format
+msgid "Could not check whether externalId %1$s produced an invoice: %2$s"
+msgstr ""
+
+#: includes/admin/class-nfeio-nf-api.php:412
+msgid "NFe could not be issued: the NFE.io API key was rejected. Check the API key in the plugin settings."
+msgstr ""
+
+#. translators: %s: error message returned by the API.
+#: includes/admin/class-nfeio-nf-api.php:425
+#, php-format
+msgid "The NFe issuing call failed (%s) and it could not be confirmed whether an invoice was created. This order was left marked as in progress on purpose, to avoid issuing a duplicate. Check the invoice in the NFE.io panel, then re-issue only if none exists."
+msgstr ""
+
+#. translators: %s: error message returned by the API.
+#: includes/admin/class-nfeio-nf-api.php:440
+#, php-format
+msgid "The NFe issuing call failed (%s), but the invoice had already been created and was recovered. No second invoice was issued."
+msgstr ""
+
+#. translators: %s: error message returned by the API.
+#: includes/admin/class-nfeio-nf-api.php:449
+#, php-format
+msgid "An error occurred while issuing a NFe: %s"
+msgstr ""
+
+#. translators: Log message.
+#: includes/admin/class-nfeio-nf-api.php:489
+#, php-format
+msgid "NFe issuing process started! Order: #%d"
+msgstr ""
+
+#. translators: Log message.
+#: includes/admin/class-nfeio-nf-api.php:501
+#, php-format
+msgid "Not possible to issue NFe without an order value! Order: #%d"
+msgstr ""
+
+#: includes/admin/class-nfeio-nf-api.php:516
+msgid "The city code for this order could not be determined, so no invoice was issued. See the NFe log for the reason."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/admin/class-nfeio-nf-api.php:552
+#, php-format
+msgid "NFe could not be issued because the NFE.io connection is not configured: %s"
+msgstr ""
+
+#. translators: Log message.
+#: includes/admin/class-nfeio-nf-api.php:593
+#, php-format
+msgid "NFe sent successfully to issue! Order: #%d"
+msgstr ""
+
+#. translators: Log message.
+#: includes/admin/class-nfeio-nf-api.php:599
+#, php-format
+msgid "NFe issued! Order: #%d"
+msgstr ""
+
+#. translators: Log message.
+#: includes/admin/class-nfeio-nf-api.php:647
+#, php-format
+msgid "There is no NFe invoice to download for order #%d."
+msgstr ""
+
+#. translators: 1: Order ID, 2: error message returned by the API.
+#: includes/admin/class-nfeio-nf-api.php:656
+#, php-format
+msgid "There was a problem when trying to download NFe PDF for order #%1$d! Error: %2$s"
+msgstr ""
+
+#. translators: Log message.
+#: includes/admin/class-nfeio-nf-api.php:665
+#, php-format
+msgid "NFe PDF download successful. Order: #%d"
+msgstr ""
+
+#: includes/admin/class-nfeio-nf-api.php:694
+msgid "Shipping"
+msgstr ""
+
+#: includes/admin/class-nfeio-nf-api.php:696
+msgid "Shipping Value"
+msgstr ""
+
+#. translators: %s: postal code as it is stored on the order.
+#: includes/admin/class-nfeio-nf-api.php:926
+#, php-format
+msgid "Cannot look up a city code: \"%s\" is not a valid postal code."
+msgstr ""
+
+#. translators: 1: postal code, 2: transport error message.
+#: includes/admin/class-nfeio-nf-api.php:961
+#, php-format
+msgid "Could not reach the city code service for postal code %1$s: %2$s"
+msgstr ""
+
+#. translators: 1: postal code, 2: HTTP status code.
+#: includes/admin/class-nfeio-nf-api.php:970
+#, php-format
+msgid "The city code service refused postal code %1$s with HTTP %2$d."
+msgstr ""
+
+#. translators: %s: postal code.
+#: includes/admin/class-nfeio-nf-api.php:979
+#, php-format
+msgid "The city code service answered for postal code %s without a city code."
+msgstr ""
+
+#. translators: %s: error message returned by the API.
+#: includes/admin/class-nfeio-nf-api.php:1030
+#, php-format
+msgid "Could not fetch the company data from NFE.io: %s"
+msgstr ""
+
+#. translators: %d: WooCommerce order number.
+#: includes/admin/class-nfeio-nf-api.php:1250
+#, php-format
+msgid "RTC validation failed for order #%d: operationIndicator and classCode are required when RTC payload is used."
+msgstr ""
+
+#. translators: %d: WooCommerce order number.
+#: includes/admin/class-nfeio-nf-api.php:1255
+#, php-format
+msgid "RTC validation failed for order #%d: destinationIndicator has an invalid value."
+msgstr ""
+
+#. translators: %d: WooCommerce order number.
+#: includes/admin/class-nfeio-nf-api.php:1260
+#, php-format
+msgid "RTC validation warning for order #%d: nbsCode is missing."
+msgstr ""
+
+#. translators: %d: WooCommerce order number.
+#: includes/admin/class-nfeio-nf-api.php:1269
+#, php-format
+msgid "RTC validation failed for order #%d: nbsCode is required in Strict profile."
+msgstr ""
+
+#. translators: %d: WooCommerce order number.
+#: includes/admin/class-nfeio-nf-api.php:1277
+#, php-format
+msgid "RTC validation failed for order #%d: nbsCode is required in this critical RTC scenario for Balanced profile."
+msgstr ""
+
+#. translators: %d: WooCommerce order number.
+#: includes/admin/class-nfeio-nf-api.php:1298
+#, php-format
+msgid "RTC validation failed for order #%d: recipient is required when destinationIndicator is DifferentFromBuyer."
+msgstr ""
+
+#. translators: %d: WooCommerce order number.
+#: includes/admin/class-nfeio-nf-api.php:1303
+#, php-format
+msgid "RTC validation failed for order #%d: recipient.name is required when destinationIndicator is DifferentFromBuyer."
+msgstr ""
+
+#. translators: %d: WooCommerce order number.
+#: includes/admin/class-nfeio-nf-api.php:1308
+#, php-format
+msgid "RTC validation warning for order #%d: recipient was provided even though destinationIndicator is SameAsBuyer."
+msgstr ""
+
+#: includes/admin/class-nfeio-nf-api.php:1495
+msgid "Customers"
+msgstr ""
+
+#: includes/admin/class-nfeio-nf-api.php:1499
+msgid "Company"
+msgstr ""
+
+#: includes/admin/class-nfeio-nf-integration.php:26
 msgid "Receipts (NFE.io)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:27
+#: includes/admin/class-nfeio-nf-integration.php:27
 msgid "This is the NFE.io integration/settings page."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:46
+#: includes/admin/class-nfeio-nf-integration.php:46
 msgid "instalado"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:50
+#: includes/admin/class-nfeio-nf-integration.php:50
 msgid "não instalado"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:54
+#: includes/admin/class-nfeio-nf-integration.php:54
 msgid "Mais informações sobre Brazilian Market on WooCommerce"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:55
+#: includes/admin/class-nfeio-nf-integration.php:55
 msgid "Ver detalhes"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:64
+#: includes/admin/class-nfeio-nf-integration.php:64
 msgid "No company found"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:66
+#: includes/admin/class-nfeio-nf-integration.php:66
 msgid "Select a company..."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:70
+#: includes/admin/class-nfeio-nf-integration.php:70
 msgid "Enter your API key to see your company(ies)."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:76
+#: includes/admin/class-nfeio-nf-integration.php:76
 msgid "Custom Fields Plugin"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:84
+#: includes/admin/class-nfeio-nf-integration.php:84
 msgid "Enable/Disable"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:86
+#: includes/admin/class-nfeio-nf-integration.php:86
 msgid "Enable NFE.io"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:90
-#: includes/admin/class-wc-nfe-integration.php:92
+#: includes/admin/class-nfeio-nf-integration.php:90
+#: includes/admin/class-nfeio-nf-integration.php:92
 msgid "API Key"
 msgstr ""
 
 #. translators: %s: link to the NFE.io API keys page.
-#: includes/admin/class-wc-nfe-integration.php:95
+#: includes/admin/class-nfeio-nf-integration.php:95
 #, php-format
 msgid "%s to look up API Key"
 msgstr ""
 
-#. translators: %s: link to the NFE.io API keys page.
-#: includes/admin/class-wc-nfe-integration.php:95
+#: includes/admin/class-nfeio-nf-integration.php:95
 msgctxt "link to the NFE.io API keys page"
 msgid "Click here"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:98
-#: includes/admin/class-wc-nfe-integration.php:100
+#: includes/admin/class-nfeio-nf-integration.php:98
+#: includes/admin/class-nfeio-nf-integration.php:100
 msgid "Choose the Company"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:105
+#: includes/admin/class-nfeio-nf-integration.php:105
 msgid "Choose one of your companies."
 msgstr ""
 
 #. translators: %s: link to the NFE.io companies page.
-#: includes/admin/class-wc-nfe-integration.php:107
+#: includes/admin/class-nfeio-nf-integration.php:107
 #, php-format
 msgid "%s to check the registered companies"
 msgstr ""
 
-#. translators: %s: link to the NFE.io companies page.
-#: includes/admin/class-wc-nfe-integration.php:107
+#: includes/admin/class-nfeio-nf-integration.php:107
 msgctxt "link to the NFE.io companies page"
 msgid "Click here"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:110
-#: includes/admin/class-wc-nfe-integration.php:112
+#: includes/admin/class-nfeio-nf-integration.php:110
+#: includes/admin/class-nfeio-nf-integration.php:112
 msgid "NFe Issuing"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:115
+#: includes/admin/class-nfeio-nf-integration.php:115
 msgid "Automattic (Default)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:116
+#: includes/admin/class-nfeio-nf-integration.php:116
 msgid "Manual"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:120
-#: includes/admin/class-wc-nfe-integration.php:135
+#: includes/admin/class-nfeio-nf-integration.php:120
+#: includes/admin/class-nfeio-nf-integration.php:141
 msgid "Option to issue a NFe."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:123
-#: includes/admin/class-wc-nfe-integration.php:125
+#: includes/admin/class-nfeio-nf-integration.php:123
+#: includes/admin/class-nfeio-nf-integration.php:125
 msgid "Issue on order status"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:128
+#: includes/admin/class-nfeio-nf-integration.php:134
 msgctxt "Order status"
 msgid "Pending Payment"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:129
+#: includes/admin/class-nfeio-nf-integration.php:135
 msgctxt "Order status"
 msgid "Processing"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:130
+#: includes/admin/class-nfeio-nf-integration.php:136
 msgctxt "Order status"
 msgid "On Hold"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:131
+#: includes/admin/class-nfeio-nf-integration.php:137
 msgctxt "Order status"
 msgid "Completed"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:138
+#: includes/admin/class-nfeio-nf-integration.php:144
 msgid "Require address to issue"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:140
-#: includes/admin/class-wc-nfe-integration.php:148
+#: includes/admin/class-nfeio-nf-integration.php:146
+#: includes/admin/class-nfeio-nf-integration.php:154
 msgid "Does an address is required to issue a NFe?"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:143
+#: includes/admin/class-nfeio-nf-integration.php:149
 msgid "Yes (Default)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:144
+#: includes/admin/class-nfeio-nf-integration.php:150
 msgid "No"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:151
-#: includes/admin/class-wc-nfe-integration.php:153
+#: includes/admin/class-nfeio-nf-integration.php:157
+#: includes/admin/class-nfeio-nf-integration.php:159
 msgid "Highlight shipping from taxes"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:156
+#: includes/admin/class-nfeio-nf-integration.php:162
 msgid "Include Shipping fees on tax calculation"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:157
+#: includes/admin/class-nfeio-nf-integration.php:163
 msgid "Exclude Shipping fees on tax calculation"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:161
+#: includes/admin/class-nfeio-nf-integration.php:167
 msgid "Tax Formation: total + shipping will considerate ship value on tax calculation. Total - shipping will not considerate ship value on tax calculation."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:164
+#: includes/admin/class-nfeio-nf-integration.php:170
 msgid "NFE.io Webhook Setup"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:168
-#: includes/admin/class-wc-nfe-integration.php:170
+#: includes/admin/class-nfeio-nf-integration.php:174
+#: includes/admin/class-nfeio-nf-integration.php:176
 msgid "Webhook URL"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:175
+#: includes/admin/class-nfeio-nf-integration.php:181
 msgid "The address NFE.io delivers invoice status updates to. The plugin registers it for you; it is shown here for reference."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:178
+#: includes/admin/class-nfeio-nf-integration.php:184
 msgid "Webhook status"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:187
+#: includes/admin/class-nfeio-nf-integration.php:193
 msgid "Manual Retroactive Issue of NFe"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:191
+#: includes/admin/class-nfeio-nf-integration.php:197
 msgid "Enable Retroactive Issue"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:193
+#: includes/admin/class-nfeio-nf-integration.php:199
 msgid "Enable to issue NFE.io in past products"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:195
+#: includes/admin/class-nfeio-nf-integration.php:201
 msgid "Enabling this allows users to issue nfe.io notes on bought products in the past."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:198
+#: includes/admin/class-nfeio-nf-integration.php:204
 msgid "Days in the past"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:202
+#: includes/admin/class-nfeio-nf-integration.php:208
 msgid "Days in the past to allow NFe manual issue."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:205
+#: includes/admin/class-nfeio-nf-integration.php:211
 msgid "Receipt Service Settings"
 msgstr ""
 
 #. translators: 1: support e-mail address used in the mailto link, 2: support e-mail address shown to the user.
-#: includes/admin/class-wc-nfe-integration.php:209
+#: includes/admin/class-nfeio-nf-integration.php:215
 #, php-format
 msgid "If you are in doubt on how to fill the fields below, ask for help from you accountant or get in contact with our team via <a href=\"mailto:%1$s\">%2$s</a>"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:217
+#: includes/admin/class-nfeio-nf-integration.php:223
 msgid "City Service Code"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:224
+#: includes/admin/class-nfeio-nf-integration.php:230
 msgid "Federal Service Code"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:236
+#: includes/admin/class-nfeio-nf-integration.php:242
 msgid "RTC tax reform settings"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:238
+#: includes/admin/class-nfeio-nf-integration.php:244
 msgid "Fallback values used in RTC emission when variation or product fields are not filled."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:243
+#: includes/admin/class-nfeio-nf-integration.php:249
 msgid "NBS code"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:245
+#: includes/admin/class-nfeio-nf-integration.php:251
 msgid "Default NBS code used as global fallback for RTC emissions."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:250
+#: includes/admin/class-nfeio-nf-integration.php:256
 msgid "Operation indicator"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:252
+#: includes/admin/class-nfeio-nf-integration.php:258
 msgid "Default operation indicator used as global fallback for RTC emissions."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:257
+#: includes/admin/class-nfeio-nf-integration.php:263
 msgid "Class code"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:259
+#: includes/admin/class-nfeio-nf-integration.php:265
 msgid "Default class code used as global fallback for RTC emissions."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:262
-#: includes/admin/class-wc-nfe-integration.php:264
+#: includes/admin/class-nfeio-nf-integration.php:268
+#: includes/admin/class-nfeio-nf-integration.php:270
 msgid "RTC validation profile"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:267
+#: includes/admin/class-nfeio-nf-integration.php:273
 msgid "Compatible (warn only for nbsCode)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:268
+#: includes/admin/class-nfeio-nf-integration.php:274
 msgid "Balanced (default)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:269
+#: includes/admin/class-nfeio-nf-integration.php:275
 msgid "Strict (always require nbsCode)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:273
+#: includes/admin/class-nfeio-nf-integration.php:279
 msgid "Controls nbsCode blocking behavior in RTC emissions."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:276
+#: includes/admin/class-nfeio-nf-integration.php:282
 msgid "Advanced RTC fields (integration)"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:278
+#: includes/admin/class-nfeio-nf-integration.php:284
 msgid "recipient and destinationIndicator are supported via payload integration filters in phase 1, without dedicated checkout/admin UI."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:281
+#: includes/admin/class-nfeio-nf-integration.php:287
 msgid "Debug Log"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:283
+#: includes/admin/class-nfeio-nf-integration.php:289
 msgid "Enable logging"
 msgstr ""
 
 #. translators: %s: link to the WooCommerce system status logs screen.
-#: includes/admin/class-wc-nfe-integration.php:286
+#: includes/admin/class-nfeio-nf-integration.php:292
 #, php-format
 msgid "Log events such as API requests, you can check this log in %s."
 msgstr ""
 
-#. translators: %s: link to the WooCommerce system status logs screen.
-#: includes/admin/class-wc-nfe-integration.php:286
+#: includes/admin/class-nfeio-nf-integration.php:292
 msgid "System Status - Logs"
 msgstr ""
 
 #. translators: %s: link to the plugin settings page.
-#: includes/admin/class-wc-nfe-integration.php:309
+#: includes/admin/class-nfeio-nf-integration.php:315
 #, php-format
 msgid "Plugin is enabled but no API key was provided. You should inform your API Key. %s"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:310
+#: includes/admin/class-nfeio-nf-integration.php:316
 msgid "Click here to configure!"
 msgstr ""
 
 #. translators: %s: link to the plugin settings page.
-#: includes/admin/class-wc-nfe-integration.php:322
+#: includes/admin/class-nfeio-nf-integration.php:328
 #, php-format
 msgid "Enable Retroactive Issue is enabled, but no days was added. %s."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:323
+#: includes/admin/class-nfeio-nf-integration.php:329
 msgid "Add a date to calculate or disable it."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:334
+#: includes/admin/class-nfeio-nf-integration.php:340
 #: includes/admin/views/html-notice-missing-woocommerce-extra-checkout-fields.php:22
 #: includes/admin/views/html-notice-missing-woocommerce.php:22
 msgid "WooCommerce NFE.io"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:334
+#: includes/admin/class-nfeio-nf-integration.php:340
 msgid "Unable to load the companies list from NFE.io."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:404
+#: includes/admin/class-nfeio-nf-integration.php:410
 msgid "Not set up yet - invoice status updates are not being received."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:407
+#: includes/admin/class-nfeio-nf-integration.php:413
 msgid "Active and verifying signatures."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:425
-#: includes/admin/class-wc-nfe-webhook-provisioner.php:368
+#: includes/admin/class-nfeio-nf-integration.php:431
+#: includes/admin/class-nfeio-nf-webhook-provisioner.php:465
 msgid "Set up the webhook"
 msgstr ""
 
-#: includes/admin/class-wc-nfe-integration.php:426
+#: includes/admin/class-nfeio-nf-integration.php:432
 msgid "Regenerate the secret and re-register the webhook"
 msgstr ""
 
 #. translators: 1: Order ID, 2: NFe status received.
-#: includes/admin/class-wc-nfe-webhook-handler.php:244
+#: includes/admin/class-nfeio-nf-webhook-handler.php:306
 #, php-format
 msgid "NFe status received for order #%1$d: %2$s."
 msgstr ""
 
 #. translators: %s: webhook event type reported by NFE.io.
-#: includes/admin/class-wc-nfe-webhook-handler.php:253
+#: includes/admin/class-nfeio-nf-webhook-handler.php:315
 #, php-format
 msgid "(event: %s)"
 msgstr ""
 
 #. translators: %s: NFE.io receipt ID.
-#: includes/admin/class-wc-nfe-webhook-handler.php:351
+#: includes/admin/class-nfeio-nf-webhook-handler.php:413
 #, php-format
 msgid "Order with receipt number #%s not found."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-webhook-provisioner.php:359
-#: includes/admin/class-wc-nfe-webhook-provisioner.php:378
-#: includes/admin/views/html-notice-missing-autoload.php:20
-#: includes/admin/views/html-notice-missing-extensions.php:23
-#: nota-fiscal-nfe-io-for-woocommerce.php:68
-msgid "NFe for WooCommerce"
-msgstr ""
-
-#: includes/admin/class-wc-nfe-webhook-provisioner.php:361
+#: includes/admin/class-nfeio-nf-webhook-provisioner.php:455
 msgid "has no signed webhook yet, so invoice status updates are not being applied."
 msgstr ""
 
-#: includes/admin/class-wc-nfe-webhook-provisioner.php:380
+#: includes/admin/class-nfeio-nf-webhook-provisioner.php:457
+msgid "is registered with NFE.io at an address this store no longer answers, so invoice status updates are not being applied."
+msgstr ""
+
+#: includes/admin/class-nfeio-nf-webhook-provisioner.php:477
 msgid "is now receiving signed invoice status updates from NFE.io."
 msgstr ""
 
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:26
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:29
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:26
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:29
 msgid "NFe Receipt Issued"
 msgstr ""
 
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:27
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:27
 msgid "Sent to the customer once NFE.io confirms the service receipt for their order was issued, with a link to download it."
 msgstr ""
 
 #. translators: placeholder is {blogname}, a variable that will be substituted when email is sent out.
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:32
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:32
 #, php-format
 msgctxt "default email subject for safe copy emails sent to the admin or a custom email chosen in the NFe settings page"
 msgid "[%s] NFe Receipt Issued"
 msgstr ""
 
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:132
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:132
 msgctxt "an email notification"
 msgid "Enable/Disable"
 msgstr ""
 
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:134
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:134
 msgid "Enable this email notification"
 msgstr ""
 
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:138
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:138
 msgctxt "of an email"
 msgid "Subject"
 msgstr ""
 
 #. translators: %s: default subject used when the field is left blank.
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:141
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:141
 #, php-format
 msgid "This controls the email subject line. Leave blank to use the default subject: <code>%s</code>."
 msgstr ""
 
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:146
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:146
 msgctxt "Name the setting that controls the main heading contained within the email notification"
 msgid "Email Heading"
 msgstr ""
 
 #. translators: %s: default heading used when the field is left blank.
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:149
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:149
 #, php-format
 msgid "This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>."
 msgstr ""
 
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:154
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:154
 msgctxt "text, html or multipart"
 msgid "Email type"
 msgstr ""
 
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:156
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:156
 msgid "Choose which format of email to send."
 msgstr ""
 
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:160
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:160
 msgctxt "email type"
 msgid "Plain text"
 msgstr ""
 
-#: includes/admin/emails/class-wc-nfe-email-receipt-issued.php:161
+#: includes/admin/emails/class-nfeio-nf-email-receipt-issued.php:161
 msgctxt "email type"
 msgid "HTML"
 msgstr ""
@@ -1085,30 +1101,30 @@ msgstr ""
 msgid "Install WooCommerce"
 msgstr ""
 
-#: includes/frontend/class-wc-nfe-frontend.php:41
+#: includes/frontend/class-nfeio-nf-frontend.php:45
 msgid "The following address will <strong>also</strong> be used when issuing a NFe Sales Receipt."
 msgstr ""
 
-#: includes/frontend/class-wc-nfe-frontend.php:51
+#: includes/frontend/class-nfeio-nf-frontend.php:55
 msgid "The following address(es) will be used on the checkout page by default and also when issuing a NFe sales receipt."
 msgstr ""
 
-#: includes/frontend/class-wc-nfe-frontend.php:116
-#: includes/frontend/class-wc-nfe-frontend.php:158
+#: includes/frontend/class-nfeio-nf-frontend.php:120
+#: includes/frontend/class-nfeio-nf-frontend.php:162
 msgid "Download NFe"
 msgstr ""
 
-#: includes/nfe-functions.php:833
+#: includes/nfe-functions.php:987
 msgid "NFe Retrieved from City Hall"
 msgstr ""
 
 #. translators: 1: required PHP version, 2: PHP version currently running.
-#: nota-fiscal-nfe-io-for-woocommerce.php:72
+#: nfe-io-nota-fiscal-for-woocommerce.php:69
 #, php-format
 msgid "requires PHP %1$s or higher. This site runs PHP %2$s, so the plugin stayed inactive to avoid breaking it. Ask your host to upgrade PHP."
 msgstr ""
 
-#: nota-fiscal-nfe-io-for-woocommerce.php:307
+#: nfe-io-nota-fiscal-for-woocommerce.php:287
 msgid "Settings"
 msgstr ""
 
