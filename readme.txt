@@ -3,7 +3,7 @@ Contributors: nfe
 Tags: nfse, nota fiscal, invoice, brazil, nfe
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 Requires PHP: 8.2
 Requires Plugins: woocommerce
 WC requires at least: 9.0
@@ -115,6 +115,9 @@ WooCommerce and its associated designs are trademarks of Automattic Inc. This pl
 4. The customer's account page, where each order with a receipt offers the PDF for download.
 
 == Changelog ==
+
+= 1.5.4 =
+* Fixed: saving any other section of WooCommerce > Settings > Integration -- including MaxMind Geolocation, the section the tab opens on -- erased this plugin's settings. The API key, the company and the issuing options came back empty, and automatic invoicing stopped without any notice. Other sections are now saved without touching these settings. Settings already lost this way cannot be recovered and must be entered again.
 
 = 1.5.3 =
 * Updated the bundled NFE.io SDK to 3.5.1, which fixes a generated file that was not valid PHP. Nothing in the plugin used it, but it travelled inside the package.
