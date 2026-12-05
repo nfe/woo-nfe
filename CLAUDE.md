@@ -21,7 +21,7 @@ npm run wp-env stop
 npm run wp-env run tests-cli wp --info   # Run WP CLI in test container
 ```
 
-The `.wp-env.json` config maps the repo root to `wp-content/plugins/woo-nfe` inside the container, with PHP 8.1, WooCommerce, and the Brazilian checkout fields plugin.
+The `.wp-env.json` config maps the repo root to `wp-content/plugins/nfe-io-nota-fiscal-for-woocommerce` inside the container, with PHP 8.2, WooCommerce, and the Brazilian checkout fields plugin.
 
 ### Linting
 ```bash
@@ -114,7 +114,7 @@ release de lá conta como versão publicada.
 - All files start with `defined( 'ABSPATH' ) || exit;`
 - Hook registration happens in class constructors
 - Use WordPress escaping helpers (`esc_html`, `esc_url`, `sanitize_text_field`, etc.) at output/input boundaries
-- Text domain is `woo-nfe` — always use `__( '...', 'woo-nfe' )` for translatable strings
+- Text domain is `nfe-io-nota-fiscal-for-woocommerce` — always use `__( '...', 'nfe-io-nota-fiscal-for-woocommerce' )`, with the source string in English. Stores get translations as language packs from translate.wordpress.org; `languages/README.md` explains how to regenerate the `.pot` and update the pt_BR `.po`
 - PHP 7+ is required; avoid PHP 8-only syntax for compatibility
 - Follow WooCommerce integration points already in the repo (order actions, email hooks, webhook callbacks) rather than creating new architectural layers
 - This repo uses the OpenSpec workflow (`.github/prompts/`, `.github/skills/`, `openspec/config.yaml`) — use it for spec-driven tasks
