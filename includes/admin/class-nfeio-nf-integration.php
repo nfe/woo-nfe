@@ -33,8 +33,12 @@ if ( class_exists( 'WC_Integration' ) ) {
 			// Actions.
 			add_action( 'admin_notices', array( $this, 'display_errors' ) );
 			add_action( 'network_admin_notices', array( $this, 'display_errors' ) );
+			// Only this section's own save. The tab-wide action also fires when
+			// another section of the Integration tab is saved (MaxMind
+			// Geolocation is the one the tab opens on), and that POST carries
+			// none of these fields: processing it here would overwrite every
+			// setting with an empty value.
 			add_action( 'woocommerce_update_options_integration_' . $this->id, array( $this, 'process_admin_options' ) );
-			add_action( 'woocommerce_update_options_integration', array( $this, 'process_admin_options' ) );
 		}
 
 		/**
