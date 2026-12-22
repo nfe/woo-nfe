@@ -48,7 +48,8 @@ Depois de ativar o plugin, acesse WooCommerce > Settings > Integration > Receipt
 Fluxo recomendado de configuração:
 
 1. Ative a integração da NFE.io.
-2. Informe a API Key da sua conta. Chave nova: crie em `app.nfe.io/api-tokens` para uma assinatura só (prefixo `brs_`).
+2. Informe a API Key da sua conta. Chave nova: crie em `app.nfe.io/api-tokens` para uma assinatura só (prefixo `brs_`), com as
+   permissões Consultar, Emitir e Cancelar NFS-e, **Consultar emitente**, e Consultar e Gerenciar webhook.
    Se a chave não puder listar empresas, a tela pede o **ID da empresa**, que aparece na página da empresa em `app.nfe.io/companies`.
 3. Selecione a empresa emissora.
 4. Defina se a emissão será automática ou manual.

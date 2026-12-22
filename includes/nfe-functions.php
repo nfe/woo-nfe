@@ -53,6 +53,27 @@ function nfeio_nf_api_error_details( $exception ) {
 }
 
 /**
+ * Permissions the plugin uses, named as the NFE.io key screen shows them.
+ *
+ * Not translatable on purpose: that screen is in Portuguese, and the names are
+ * only useful if they match what is written there.
+ *
+ * @since 1.6.0
+ *
+ * @return array Label by permission identifier.
+ */
+function nfeio_nf_permission_labels() {
+	return array(
+		'outbound.serviceinvoice:read'   => 'Consultar NFS-e emitida',
+		'outbound.serviceinvoice:issue'  => 'Emitir NFS-e',
+		'outbound.serviceinvoice:cancel' => 'Cancelar NFS-e emitida',
+		'taxpayer:read'                  => 'Consultar emitente',
+		'webhook:read'                   => 'Consultar webhook',
+		'webhook:write'                  => 'Gerenciar webhook',
+	);
+}
+
+/**
  * Turns an NFE.io failure into something the shop manager can act on.
  *
  * @since 1.6.0
@@ -76,12 +97,15 @@ function nfeio_nf_describe_api_error( $exception, $api_key = '' ) {
 	$details = nfeio_nf_api_error_details( $exception );
 
 	if ( 'taxpayer:read' === $details['permission'] ) {
-		return __( 'This API key is not allowed to list companies. That does not prevent issuing invoices.', 'nfe-io-nota-fiscal-for-woocommerce' );
+		/* translators: %s: permission name as shown on NFE.io. */
+		return sprintf( __( 'This API key is not allowed to list companies: it was created without the permission "%s". That does not prevent issuing invoices.', 'nfe-io-nota-fiscal-for-woocommerce' ), nfeio_nf_permission_labels()['taxpayer:read'] );
 	}
 
 	if ( '' !== $details['permission'] ) {
-		/* translators: %s: permission identifier, e.g. outbound.serviceinvoice:issue. */
-		return sprintf( __( 'This API key is missing the permission %s. Create a key that has it.', 'nfe-io-nota-fiscal-for-woocommerce' ), $details['permission'] );
+		$labels = nfeio_nf_permission_labels();
+
+		/* translators: %s: permission name as shown on NFE.io. */
+		return sprintf( __( 'This API key is missing the permission "%s". Create a new key that has it.', 'nfe-io-nota-fiscal-for-woocommerce' ), $labels[ $details['permission'] ] ?? $details['permission'] );
 	}
 
 	if ( 'token.resource_out_of_scope' === $details['reason'] ) {

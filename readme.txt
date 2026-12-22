@@ -117,7 +117,7 @@ WooCommerce and its associated designs are trademarks of Automattic Inc. This pl
 == Changelog ==
 
 = 1.6.0 =
-* Added: support for the new NFE.io API keys. Accounts created since December 2026 only have these, and the previous versions could not authenticate with them. Create the key for a single subscription (it starts with `brs_`). Older keys keep working.
+* Added: support for the new NFE.io API keys. Accounts created since December 2026 only have these, and the previous versions could not authenticate with them. Create the key for a single subscription (it starts with `brs_`) with the permissions Consultar, Emitir and Cancelar NFS-e, Consultar emitente, and Consultar and Gerenciar webhook. Older keys keep working.
 * Added: when the API key is not allowed to list companies, the settings screen asks for the company ID instead of leaving the store unable to continue. The ID is checked with NFE.io when you save.
 * Fixed: when NFE.io refused an invoice for lack of permission, the order stayed marked as in progress and could not be issued again. It is now released, and the note on the order says which permission is missing.
 * Fixed: with no company configured, issuing left the order marked as in progress. It now stops before that and says so on the order.

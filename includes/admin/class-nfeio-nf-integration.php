@@ -92,8 +92,8 @@ if ( class_exists( 'WC_Integration' ) ) {
 					'type'        => 'password',
 					'label'       => __( 'API Key', 'nfe-io-nota-fiscal-for-woocommerce' ),
 					'default'     => '',
-					/* translators: %s: link to the NFE.io API keys page. */
-					'description' => sprintf( __( '%s to create an API key. Create it for a single subscription (it starts with brs_), with permission to issue and read service invoices and to manage webhooks. Older keys keep working.', 'nfe-io-nota-fiscal-for-woocommerce' ), '<a href="' . esc_url( 'https://app.nfe.io/api-tokens' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html_x( 'Click here', 'link to the NFE.io API keys page', 'nfe-io-nota-fiscal-for-woocommerce' ) . '</a>' ),
+					/* translators: 1: link to the NFE.io API keys page, 2: permission names as shown on NFE.io. */
+					'description' => sprintf( __( '%1$s to create an API key. Select a single subscription (the key starts with brs_) and check these permissions: %2$s. The permissions of an existing key cannot be changed. Older keys keep working.', 'nfe-io-nota-fiscal-for-woocommerce' ), '<a href="' . esc_url( 'https://app.nfe.io/api-tokens' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html_x( 'Click here', 'link to the NFE.io API keys page', 'nfe-io-nota-fiscal-for-woocommerce' ) . '</a>', '<strong>' . esc_html( implode( ', ', nfeio_nf_permission_labels() ) ) . '</strong>' ),
 				),
 				'choose_company'              => $this->company_field(),
 				'issue_when'                  => array(
