@@ -19,6 +19,17 @@ if ( class_exists( 'WC_Integration' ) ) {
 	 */
 	class NFEIO_NF_Integration extends WC_Integration {
 		/**
+		 * Why the company list could not be loaded, ready to be shown.
+		 *
+		 * Empty when the list loaded or was not requested.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @var string
+		 */
+		protected $company_list_error = '';
+
+		/**
 		 * Init and hook in the integration.
 		 */
 		public function __construct() {
@@ -29,6 +40,7 @@ if ( class_exists( 'WC_Integration' ) ) {
 			// Load the settings.
 			$this->init_form_fields();
 			$this->init_settings();
+			$this->discard_placeholder_company();
 
 			// Actions.
 			add_action( 'admin_notices', array( $this, 'display_errors' ) );
@@ -60,21 +72,6 @@ if ( class_exists( 'WC_Integration' ) ) {
 				);
 			}
 
-			if ( $this->has_api_key() ) {
-				// Get companies. If no companies, return an empty array.
-				$lists = $this->get_companies() ? $this->get_companies() : array();
-
-				if ( empty( $lists ) ) {
-					$company_list = array_merge( array( '' => __( 'No company found', 'nfe-io-nota-fiscal-for-woocommerce' ) ), $lists );
-				} else {
-					$company_list = array_merge( array( '' => __( 'Select a company...', 'nfe-io-nota-fiscal-for-woocommerce' ) ), $lists );
-				}
-			} else {
-				$company_list = array(
-					'no-company' => __( 'Enter your API key to see your company(ies).', 'nfe-io-nota-fiscal-for-woocommerce' ),
-				);
-			}
-
 			$this->form_fields = array(
 				'custom_fields'               => array(
 					'title'       => __( 'Custom Fields Plugin', 'nfe-io-nota-fiscal-for-woocommerce' ),
@@ -96,20 +93,9 @@ if ( class_exists( 'WC_Integration' ) ) {
 					'label'       => __( 'API Key', 'nfe-io-nota-fiscal-for-woocommerce' ),
 					'default'     => '',
 					/* translators: %s: link to the NFE.io API keys page. */
-					'description' => sprintf( __( '%s to look up API Key', 'nfe-io-nota-fiscal-for-woocommerce' ), '<a href="' . esc_url( 'https://app.nfe.io/account/apikeys' ) . '">' . esc_html_x( 'Click here', 'link to the NFE.io API keys page', 'nfe-io-nota-fiscal-for-woocommerce' ) . '</a>' ),
+					'description' => sprintf( __( '%s to create an API key. Create it for a single subscription (it starts with brs_), with permission to issue and read service invoices and to manage webhooks. Older keys keep working.', 'nfe-io-nota-fiscal-for-woocommerce' ), '<a href="' . esc_url( 'https://app.nfe.io/api-tokens' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html_x( 'Click here', 'link to the NFE.io API keys page', 'nfe-io-nota-fiscal-for-woocommerce' ) . '</a>' ),
 				),
-				'choose_company'              => array(
-					'title'       => __( 'Choose the Company', 'nfe-io-nota-fiscal-for-woocommerce' ),
-					'type'        => 'select',
-					'label'       => __( 'Choose the Company', 'nfe-io-nota-fiscal-for-woocommerce' ),
-					'default'     => '',
-					'options'     => $company_list,
-					'class'       => 'wc-enhanced-select',
-					'css'         => 'min-width:300px;',
-					'desc_tip'    => __( 'Choose one of your companies.', 'nfe-io-nota-fiscal-for-woocommerce' ),
-					/* translators: %s: link to the NFE.io companies page. */
-					'description' => sprintf( __( '%s to check the registered companies', 'nfe-io-nota-fiscal-for-woocommerce' ), '<a href="' . esc_url( 'https://app.nfe.io/companies' ) . '">' . esc_html_x( 'Click here', 'link to the NFE.io companies page', 'nfe-io-nota-fiscal-for-woocommerce' ) . '</a>' ),
-				),
+				'choose_company'              => $this->company_field(),
 				'issue_when'                  => array(
 					'title'    => __( 'NFe Issuing', 'nfe-io-nota-fiscal-for-woocommerce' ),
 					'type'     => 'select',
@@ -301,6 +287,268 @@ if ( class_exists( 'WC_Integration' ) ) {
 		}
 
 		/**
+		 * Builds the company field: a dropdown when NFE.io lists the companies,
+		 * a text field for the company ID when it does not.
+		 *
+		 * Listing companies takes a permission of its own, which a key able to
+		 * issue invoices does not necessarily have. Issuing only needs the ID, so
+		 * a store must not be stuck on this screen because the list is refused.
+		 * Both shapes save to the same setting.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @return array
+		 */
+		protected function company_field() {
+			$companies_link = '<a href="' . esc_url( 'https://app.nfe.io/companies' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html_x( 'Click here', 'link to the NFE.io companies page', 'nfe-io-nota-fiscal-for-woocommerce' ) . '</a>';
+
+			$field = array(
+				'title'       => __( 'Choose the Company', 'nfe-io-nota-fiscal-for-woocommerce' ),
+				'type'        => 'select',
+				'label'       => __( 'Choose the Company', 'nfe-io-nota-fiscal-for-woocommerce' ),
+				'default'     => '',
+				'options'     => array(),
+				'class'       => 'wc-enhanced-select',
+				'css'         => 'min-width:300px;',
+				'desc_tip'    => __( 'Choose one of your companies.', 'nfe-io-nota-fiscal-for-woocommerce' ),
+				/* translators: %s: link to the NFE.io companies page. */
+				'description' => sprintf( __( '%s to check the registered companies', 'nfe-io-nota-fiscal-for-woocommerce' ), $companies_link ),
+			);
+
+			if ( ! $this->has_api_key() ) {
+				$field['options'] = array( '' => __( 'Enter your API key to see your company(ies).', 'nfe-io-nota-fiscal-for-woocommerce' ) );
+
+				return $field;
+			}
+
+			$companies = $this->get_companies();
+
+			if ( ! empty( $companies ) ) {
+				$current = $this->saved_company();
+
+				// A company informed by ID may not be in the list. Without this the
+				// dropdown would show nothing selected, and saving would clear it.
+				if ( '' !== $current && ! isset( $companies[ $current ] ) ) {
+					$companies[ $current ] = $current;
+				}
+
+				$field['options'] = array( '' => __( 'Select a company...', 'nfe-io-nota-fiscal-for-woocommerce' ) ) + $companies;
+
+				return $field;
+			}
+
+			$field['title']       = __( 'Company ID', 'nfe-io-nota-fiscal-for-woocommerce' );
+			$field['label']       = $field['title'];
+			$field['type']        = 'text';
+			$field['class']       = '';
+			$field['desc_tip']    = false;
+			$field['description'] = trim(
+				esc_html( $this->company_list_error ) . ' ' . sprintf(
+					/* translators: %s: link to the NFE.io companies page. */
+					__( 'Enter the ID of the company that issues the invoices. %s to open your companies on NFE.io, open the company and copy its ID.', 'nfe-io-nota-fiscal-for-woocommerce' ),
+					$companies_link
+				)
+			);
+
+			unset( $field['options'] );
+
+			return $field;
+		}
+
+		/**
+		 * The company currently saved, ignoring the old placeholder value.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @return string
+		 */
+		protected function saved_company() {
+			$company = (string) nfeio_nf_get_field( 'choose_company' );
+
+			return 'no-company' === $company ? '' : $company;
+		}
+
+		/**
+		 * Keeps the placeholder older versions could save out of the form.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @return void
+		 */
+		protected function discard_placeholder_company() {
+			if ( isset( $this->settings['choose_company'] ) && 'no-company' === $this->settings['choose_company'] ) {
+				$this->settings['choose_company'] = '';
+			}
+		}
+
+		/**
+		 * Saves the settings and rebuilds the form with the key just saved.
+		 *
+		 * The form is built before the save, so without this the first screen
+		 * after entering a key would still reflect the previous one.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @return bool
+		 */
+		public function process_admin_options() {
+			delete_transient( $this->company_error_cache_key( $this->posted_api_key() ) );
+
+			$saved = parent::process_admin_options();
+
+			$this->init_form_fields();
+			$this->discard_placeholder_company();
+
+			return $saved;
+		}
+
+		/**
+		 * The API key in the submitted form.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @return string
+		 */
+		protected function posted_api_key() {
+			$data  = $this->get_post_data();
+			$field = $this->get_field_key( 'api_key' );
+
+			return isset( $data[ $field ] ) && is_string( $data[ $field ] ) ? trim( wp_unslash( $data[ $field ] ) ) : '';
+		}
+
+		/**
+		 * Checks the company against NFE.io before it is saved.
+		 *
+		 * The check lists that company's service invoices: it takes the same
+		 * permission the plugin needs to follow an invoice, not the one that
+		 * reads the company record. Only a definite refusal discards the value;
+		 * when NFE.io cannot answer, the ID is kept and the doubt is reported.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @param string $key   Field key.
+		 * @param string $value Submitted value.
+		 *
+		 * @return string Value to save.
+		 */
+		public function validate_choose_company_field( $key, $value ) {
+			$company = is_string( $value ) ? trim( sanitize_text_field( wp_unslash( $value ) ) ) : '';
+			$api_key = $this->posted_api_key();
+			$current = $this->saved_company();
+			$old_key = (string) nfeio_nf_get_field( 'api_key' );
+
+			if ( '' === $company || 'no-company' === $company ) {
+				return '';
+			}
+
+			if ( ! preg_match( '/^[A-Za-z0-9_-]{1,64}$/', $company ) ) {
+				WC_Admin_Settings::add_error( __( 'The company ID was not saved: it can only have letters, numbers, hyphens and underscores.', 'nfe-io-nota-fiscal-for-woocommerce' ) );
+
+				return $current;
+			}
+
+			// Nothing to check it with, or nothing changed since the last check.
+			if ( '' === $api_key || ( $company === $current && $api_key === $old_key ) ) {
+				return $company;
+			}
+
+			// Chosen from the list NFE.io returned for this same key.
+			$listed = get_transient( 'nfeio_nf_company_list_' . md5( $api_key ) );
+			if ( is_array( $listed ) && isset( $listed[ $company ] ) ) {
+				return $company;
+			}
+
+			try {
+				// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Resource accessor defined by the nfe/nfe SDK; renaming it is not ours to do.
+				$this->settings_client( $api_key )->serviceInvoices->list( $company, array( 'pageCount' => 1 ) );
+			} catch ( \Nfe\Exception\ApiErrorException $e ) {
+				$refused = $e instanceof \Nfe\Exception\NotFoundException
+					|| 400 === $e->statusCode // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- SDK property.
+					|| 'token.resource_out_of_scope' === nfeio_nf_api_error_details( $e )['reason'];
+
+				if ( $refused ) {
+					WC_Admin_Settings::add_error(
+						sprintf(
+							/* translators: 1: company ID, 2: reason. */
+							__( 'The company %1$s was not saved. %2$s', 'nfe-io-nota-fiscal-for-woocommerce' ),
+							$company,
+							$e instanceof \Nfe\Exception\AuthorizationException
+								? nfeio_nf_describe_api_error( $e, $api_key )
+								: __( 'NFE.io did not find it with this API key. Check the ID, and that the key belongs to the subscription of this company.', 'nfe-io-nota-fiscal-for-woocommerce' )
+						)
+					);
+
+					// The previous company only makes sense with the previous key.
+					return $api_key === $old_key ? $current : '';
+				}
+
+				WC_Admin_Settings::add_error(
+					sprintf(
+						/* translators: 1: company ID, 2: reason. */
+						__( 'The company %1$s was saved, but could not be checked. %2$s', 'nfe-io-nota-fiscal-for-woocommerce' ),
+						$company,
+						nfeio_nf_describe_api_error( $e, $api_key )
+					)
+				);
+			}
+
+			return $company;
+		}
+
+		/**
+		 * API client for this screen: short timeout and no retries, because a
+		 * person is waiting for the page.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @param string $api_key NFE.io API key.
+		 *
+		 * @return \Nfe\Client
+		 */
+		protected function settings_client( $api_key ) {
+			return new \Nfe\Client(
+				config: new \Nfe\Config(
+					apiKey: $api_key,
+					environment: \Nfe\Environment::Production,
+					timeout: 15,
+					retry: \Nfe\Http\RetryPolicy::none()
+				)
+			);
+		}
+
+		/**
+		 * Transient holding why the list failed, per key.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @param string $api_key NFE.io API key.
+		 *
+		 * @return string
+		 */
+		protected function company_error_cache_key( $api_key ) {
+			return 'nfeio_nf_company_error_' . md5( $api_key );
+		}
+
+		/**
+		 * Whether the integration settings tab is being shown or saved.
+		 *
+		 * This class is built on every request, storefront included, and only
+		 * this screen has a use for the company list.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @return bool
+		 */
+		protected function is_settings_screen() {
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only reads which screen is open; nothing is changed.
+			$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+			$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+			// phpcs:enable
+
+			return is_admin() && 'wc-settings' === $page && 'integration' === $tab;
+		}
+
+		/**
 		 * Displays notifications when the admin has something wrong with the NFE.io configuration.
 		 */
 		public function display_errors() {
@@ -341,7 +589,13 @@ if ( class_exists( 'WC_Integration' ) ) {
 		 * Display message to user if there is an issue when fetching the companies.
 		 */
 		public function nfeio_nf_api_error_msg() {
-			echo wp_kses_post( $this->get_message( '<strong>' . esc_html__( 'WooCommerce NFE.io', 'nfe-io-nota-fiscal-for-woocommerce' ) . '</strong>: ' . esc_html__( 'Unable to load the companies list from NFE.io.', 'nfe-io-nota-fiscal-for-woocommerce' ) ) );
+			// Resolved by a save in this same request, or the company is already
+			// informed by ID and the list is not needed to issue.
+			if ( '' === $this->company_list_error || '' !== $this->saved_company() ) {
+				return;
+			}
+
+			echo wp_kses_post( $this->get_message( '<strong>' . esc_html__( 'WooCommerce NFE.io', 'nfe-io-nota-fiscal-for-woocommerce' ) . '</strong>: ' . esc_html__( 'Unable to load the companies list from NFE.io.', 'nfe-io-nota-fiscal-for-woocommerce' ) . ' ' . esc_html( $this->company_list_error ) ) );
 		}
 
 		/**
@@ -354,6 +608,8 @@ if ( class_exists( 'WC_Integration' ) ) {
 			$cache_key    = 'nfeio_nf_company_list_' . md5( $key );
 			$company_list = get_transient( $cache_key );
 
+			$this->company_list_error = '';
+
 			// If there is a list from cache, load it.
 			if ( ! empty( $company_list ) && is_array( $company_list ) ) {
 				return $company_list;
@@ -363,24 +619,29 @@ if ( class_exists( 'WC_Integration' ) ) {
 				return false;
 			}
 
+			if ( ! $this->is_settings_screen() ) {
+				return false;
+			}
+
+			// A refusal is remembered for a few minutes, so moving around the
+			// tab does not repeat a call that will be refused again. Saving the
+			// settings clears it.
+			$known_error = get_transient( $this->company_error_cache_key( $key ) );
+			if ( is_string( $known_error ) && '' !== $known_error ) {
+				return $this->company_list_failed( $known_error );
+			}
+
 			// listAll() pages through the account for us. A failure surfaces as
 			// an SDK exception rather than a message field on the result, so the
 			// notice is raised from the catch instead of a shape check.
 			try {
-				$client    = new \Nfe\Client( apiKey: (string) $key, environment: \Nfe\Environment::Production );
-				$companies = $client->companies->listAll();
+				$companies = $this->settings_client( (string) $key )->companies->listAll();
 			} catch ( \Nfe\Exception\ApiErrorException $e ) {
-				add_action( 'admin_notices', array( $this, 'nfeio_nf_api_error_msg' ) );
-				add_action( 'network_admin_notices', array( $this, 'nfeio_nf_api_error_msg' ) );
-
-				return false;
+				return $this->company_list_failed( nfeio_nf_describe_api_error( $e, (string) $key ), (string) $key );
 			}
 
 			if ( empty( $companies ) ) {
-				add_action( 'admin_notices', array( $this, 'nfeio_nf_api_error_msg' ) );
-				add_action( 'network_admin_notices', array( $this, 'nfeio_nf_api_error_msg' ) );
-
-				return false;
+				return $this->company_list_failed( __( 'NFE.io returned no company for this API key.', 'nfe-io-nota-fiscal-for-woocommerce' ), (string) $key );
 			}
 
 			$company_list = array();
@@ -393,13 +654,36 @@ if ( class_exists( 'WC_Integration' ) ) {
 			}
 
 			if ( empty( $company_list ) ) {
-				return false;
+				return $this->company_list_failed( __( 'NFE.io returned no company for this API key.', 'nfe-io-nota-fiscal-for-woocommerce' ), (string) $key );
 			}
 
 			// Save it for 30 days.
 			set_transient( $cache_key, $company_list, 30 * DAY_IN_SECONDS );
 
 			return $company_list;
+		}
+
+		/**
+		 * Records why the company list is unavailable and schedules the notice.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @param string $reason  Reason, already translated.
+		 * @param string $api_key Key to remember the reason for; empty when it came from the cache.
+		 *
+		 * @return bool Always false.
+		 */
+		protected function company_list_failed( $reason, $api_key = '' ) {
+			$this->company_list_error = $reason;
+
+			if ( '' !== $api_key ) {
+				set_transient( $this->company_error_cache_key( $api_key ), $reason, 5 * MINUTE_IN_SECONDS );
+			}
+
+			add_action( 'admin_notices', array( $this, 'nfeio_nf_api_error_msg' ) );
+			add_action( 'network_admin_notices', array( $this, 'nfeio_nf_api_error_msg' ) );
+
+			return false;
 		}
 
 		/**

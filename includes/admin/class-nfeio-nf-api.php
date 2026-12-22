@@ -418,6 +418,19 @@ if ( ! class_exists( 'NFEIO_NF_API' ) ) {
 				return false;
 			}
 
+			if ( $exception instanceof \Nfe\Exception\AuthorizationException ) {
+				// Refused before reaching the issuer, so nothing was created. The
+				// check below would be refused as well and leave the order locked.
+				// translators: %s: reason.
+				$log = sprintf( __( 'NFe could not be issued: NFE.io refused the request. %s', 'nfe-io-nota-fiscal-for-woocommerce' ), nfeio_nf_describe_api_error( $exception, (string) nfeio_nf_get_field( 'api_key' ) ) );
+
+				$this->logger( $log );
+				$order->add_order_note( $log );
+				$this->release_processing_marker( $order );
+
+				return false;
+			}
+
 			$invoice = $this->find_invoice_by_external_id( $company_id, $external_id );
 
 			if ( false === $invoice ) {
@@ -491,6 +504,16 @@ if ( ! class_exists( 'NFEIO_NF_API' ) ) {
 				$order->add_order_note( $log );
 
 				if ( $this->is_blocked_for_issuing( $order ) ) {
+					continue;
+				}
+
+				// Stopped here, before the order is marked as in progress: no
+				// request can succeed without a company.
+				if ( '' === $company_id ) {
+					$log = __( 'NFe could not be issued: no company is configured. Choose the company, or enter its ID, in the plugin settings.', 'nfe-io-nota-fiscal-for-woocommerce' );
+					$this->logger( $log );
+					$order->add_order_note( $log );
+
 					continue;
 				}
 
@@ -838,7 +861,10 @@ if ( ! class_exists( 'NFEIO_NF_API' ) ) {
 		 * @return string
 		 */
 		public function get_company() {
-			return nfeio_nf_get_field( 'choose_company' );
+			$company = (string) nfeio_nf_get_field( 'choose_company' );
+
+			// Placeholder older versions could save when no key was configured.
+			return 'no-company' === $company ? '' : $company;
 		}
 
 		/**

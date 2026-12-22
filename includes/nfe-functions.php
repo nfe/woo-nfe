@@ -34,6 +34,64 @@ function nfeio_nf_get_field( $value = '' ) {
 }
 
 /**
+ * Reads what the NFE.io gateway says about a refused request.
+ *
+ * @since 1.6.0
+ *
+ * @param \Nfe\Exception\ApiErrorException $exception The failure.
+ *
+ * @return array With 'reason' and 'permission', empty strings when absent.
+ */
+function nfeio_nf_api_error_details( $exception ) {
+	// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- SDK property.
+	$body = json_decode( (string) $exception->responseBody, true );
+
+	return array(
+		'reason'     => isset( $body['reason'] ) && is_string( $body['reason'] ) ? $body['reason'] : '',
+		'permission' => isset( $body['missingPermission']['key'] ) && is_string( $body['missingPermission']['key'] ) ? $body['missingPermission']['key'] : '',
+	);
+}
+
+/**
+ * Turns an NFE.io failure into something the shop manager can act on.
+ *
+ * @since 1.6.0
+ *
+ * @param \Nfe\Exception\ApiErrorException $exception The failure.
+ * @param string                           $api_key   Key used in the request.
+ *
+ * @return string
+ */
+function nfeio_nf_describe_api_error( $exception, $api_key = '' ) {
+	if ( $exception instanceof \Nfe\Exception\AuthenticationException ) {
+		return __( 'The API key was rejected. Check that it was copied in full and is still active.', 'nfe-io-nota-fiscal-for-woocommerce' );
+	}
+
+	// A key for the whole account (brg_) is refused on every route the plugin
+	// uses, whatever its permissions, so that comes before the permission.
+	if ( 0 === strpos( $api_key, 'brg_' ) ) {
+		return __( 'This API key covers the whole account or several subscriptions, and the plugin cannot use it. Create a key for a single subscription (it starts with brs_).', 'nfe-io-nota-fiscal-for-woocommerce' );
+	}
+
+	$details = nfeio_nf_api_error_details( $exception );
+
+	if ( 'taxpayer:read' === $details['permission'] ) {
+		return __( 'This API key is not allowed to list companies. That does not prevent issuing invoices.', 'nfe-io-nota-fiscal-for-woocommerce' );
+	}
+
+	if ( '' !== $details['permission'] ) {
+		/* translators: %s: permission identifier, e.g. outbound.serviceinvoice:issue. */
+		return sprintf( __( 'This API key is missing the permission %s. Create a key that has it.', 'nfe-io-nota-fiscal-for-woocommerce' ), $details['permission'] );
+	}
+
+	if ( 'token.resource_out_of_scope' === $details['reason'] ) {
+		return __( 'This API key does not reach this company. Create a key for the subscription the company belongs to.', 'nfe-io-nota-fiscal-for-woocommerce' );
+	}
+
+	return $exception->getMessage();
+}
+
+/**
  * Gets the active RTC validation profile.
  *
  * @return string
