@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "13fea2633f0e305b50c5463011fb6b4a",
+    "content-hash": "8e17492303f221c3c2bf70bd5cce19e5",
     "packages": [
         {
             "name": "composer/installers",
@@ -154,16 +154,16 @@
         },
         {
             "name": "nfe/nfe",
-            "version": "v3.5.1",
+            "version": "v3.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nfe/client-php.git",
-                "reference": "ade03be93fd38e9476bb6af1d7e9ae0ed4edddde"
+                "reference": "8817271a270e0d819a344e1fc58c78dc5511a0ae"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nfe/client-php/zipball/ade03be93fd38e9476bb6af1d7e9ae0ed4edddde",
-                "reference": "ade03be93fd38e9476bb6af1d7e9ae0ed4edddde",
+                "url": "https://api.github.com/repos/nfe/client-php/zipball/8817271a270e0d819a344e1fc58c78dc5511a0ae",
+                "reference": "8817271a270e0d819a344e1fc58c78dc5511a0ae",
                 "shasum": ""
             },
             "require": {
@@ -221,7 +221,7 @@
                 "issues": "https://github.com/nfe/client-php/issues",
                 "source": "https://github.com/nfe/client-php"
             },
-            "time": "2026-10-28T11:42:55+00:00"
+            "time": "2026-12-21T14:02:37+00:00"
         }
     ],
     "packages-dev": [

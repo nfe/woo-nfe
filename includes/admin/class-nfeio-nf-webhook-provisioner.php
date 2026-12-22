@@ -256,7 +256,7 @@ class NFEIO_NF_Webhook_Provisioner {
 				self::NOTICE_OPTION,
 				array(
 					'type'    => 'error',
-					'message' => $e->getMessage(),
+					'message' => nfeio_nf_describe_api_error( $e, $api_key ),
 				),
 				false
 			);
@@ -302,19 +302,44 @@ class NFEIO_NF_Webhook_Provisioner {
 	protected static function cache_company_environment( $client ) {
 		$company_id = (string) nfeio_nf_get_field( 'choose_company' );
 
-		if ( '' === $company_id ) {
+		if ( '' === $company_id || 'no-company' === $company_id ) {
 			return;
 		}
 
 		try {
-			$company = $client->companies->retrieve( $company_id );
+			$environment = $client->companies->retrieve( $company_id )->environment;
+		} catch ( \Nfe\Exception\AuthorizationException $e ) {
+			$environment = self::environment_from_invoices( $client, $company_id );
 		} catch ( \Nfe\Exception\ApiErrorException $e ) {
 			return;
 		}
 
-		if ( ! empty( $company->environment ) ) {
-			update_option( 'nfeio_nf_company_environment', (string) $company->environment, false );
+		if ( ! empty( $environment ) ) {
+			update_option( 'nfeio_nf_company_environment', (string) $environment, false );
 		}
+	}
+
+	/**
+	 * Environment of the company's latest invoice.
+	 *
+	 * For keys that issue but may not read the company record.
+	 *
+	 * @since 1.6.0
+	 *
+	 * @param \Nfe\Client $client     API client.
+	 * @param string      $company_id company id.
+	 *
+	 * @return string Empty when there is no invoice yet or it cannot be read.
+	 */
+	protected static function environment_from_invoices( $client, $company_id ) {
+		try {
+			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Resource accessor defined by the nfe/nfe SDK; renaming it is not ours to do.
+			$invoices = $client->serviceInvoices->list( $company_id, array( 'pageCount' => 1 ) );
+		} catch ( \Nfe\Exception\ApiErrorException $e ) {
+			return '';
+		}
+
+		return isset( $invoices->data[0]->environment ) ? (string) $invoices->data[0]->environment : '';
 	}
 
 	/**

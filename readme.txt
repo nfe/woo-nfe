@@ -2,8 +2,8 @@
 Contributors: nfe
 Tags: nfse, nota fiscal, invoice, brazil, nfe
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 1.5.3
+Tested up to: 7.2
+Stable tag: 1.6.0
 Requires PHP: 8.2
 Requires Plugins: woocommerce
 WC requires at least: 9.0
@@ -58,7 +58,7 @@ Your use of the NFE.io service is governed by its [terms of service](https://p.n
 2. Install this plugin through Plugins > Add New, or upload its folder to `wp-content/plugins`.
 3. Activate it through the Plugins menu.
 4. Go to WooCommerce > Settings > Integration > Receipts (NFE.io).
-5. Enter your NFE.io API key and choose the company that issues the invoices.
+5. Enter your NFE.io API key and choose the company that issues the invoices. If the key is not allowed to list companies, enter the company ID instead: it is shown on the company page at app.nfe.io.
 6. Choose when invoices should be issued, and set the service codes your city hall requires.
 
 The plugin registers its notification endpoint with NFE.io on its own as soon as an API key is saved. If anything goes wrong there, the settings screen tells you and offers to try again.
@@ -101,7 +101,7 @@ If the API key is not configured when you upgrade, registration waits until you 
 
 This plugin is distributed under the GNU General Public License version 2 or later (GPLv2 or later), the same license declared in `composer.json` (`GPL-2.0-or-later`).
 
-The plugin bundles the official NFE.io PHP SDK (`nfe/nfe`, version 3.5), which is distributed under the MIT License. The full license text ships with the plugin in `vendor/nfe/nfe/LICENSE`.
+The plugin bundles the official NFE.io PHP SDK (`nfe/nfe`, version 3.6), which is distributed under the MIT License. The full license text ships with the plugin in `vendor/nfe/nfe/LICENSE`.
 
 The MIT License is a permissive license and is compatible with the GPL: MIT-licensed code may be combined with and redistributed as part of a GPL-licensed work. The bundled library keeps its own MIT terms, while the plugin as a whole is distributed under GPLv2 or later.
 
@@ -115,6 +115,15 @@ WooCommerce and its associated designs are trademarks of Automattic Inc. This pl
 4. The customer's account page, where each order with a receipt offers the PDF for download.
 
 == Changelog ==
+
+= 1.6.0 =
+* Improved: guidance for the new NFE.io API keys, the only kind accounts created since December 2026 have. The settings screen now says how to create one. Create the key for a single subscription (it starts with `brs_`) with the permissions Consultar, Emitir and Cancelar NFS-e, Consultar emitente, and Consultar and Gerenciar webhook. Older keys keep working.
+* Added: when the API key is not allowed to list companies, the settings screen asks for the company ID instead of leaving the store unable to continue. The ID is checked with NFE.io when you save.
+* Fixed: when NFE.io refused an invoice for lack of permission, the order stayed marked as in progress and could not be issued again. It is now released, and the note on the order says which permission is missing.
+* Fixed: with no company configured, issuing left the order marked as in progress. It now stops before that and says so on the order.
+* Fixed: the company list was requested on every page of the site while it could not be loaded. It is now requested only on the settings screen.
+* Fixed: saving any other section of WooCommerce > Settings > Integration -- including MaxMind Geolocation, the section the tab opens on -- erased this plugin's settings. The API key, the company and the issuing options came back empty, and automatic invoicing stopped without any notice. Other sections are now saved without touching these settings. Settings already lost this way cannot be recovered and must be entered again.
+* Updated the bundled NFE.io SDK to 3.6.1.
 
 = 1.5.3 =
 * Updated the bundled NFE.io SDK to 3.5.1, which fixes a generated file that was not valid PHP. Nothing in the plugin used it, but it travelled inside the package.
