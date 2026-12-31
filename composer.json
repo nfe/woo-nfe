@@ -35,7 +35,7 @@
         "ext-curl": "*",
         "ext-json": "*",
         "ext-mbstring": "*",
-        "nfe/nfe": "^3.5",
+        "nfe/nfe": "^3.6.1",
         "composer/installers": "^2.0"
     },
     "require-dev": {
